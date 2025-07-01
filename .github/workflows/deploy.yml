@@ -1,0 +1,20 @@
+name: Deploy Node.js App with Docker on EC2
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: self-hosted  
+
+    steps:
+      - name: ⬇ Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Deploy to Docker
+        uses: ./.github/actions/deploy-nodejs
+        with:
+          port: '3000'
+          container-name: 'nodejs-app'
+          image-name: 'my-nodejs-app'
